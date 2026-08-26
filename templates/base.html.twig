@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Nolwenn WEBER-MARQUISET{% endblock %}</title>
+        <link rel="icon" type="image/svg+xml" href="{{ asset('images/nwm-logo-static-bg-white.svg') }}">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Nolwenn Weber-Marquiset">
+        <meta name="copyright" content="2024, Nolwenn Weber-Marquiset">
+        <meta name="description" content="Portfolio displaying skills and history of Nolwenn Weber-Marquiset">
+        <meta name="keywords" content="Nolwenn, html, css, javascript, portfolio">
+        <meta name="robots" content="index, follow">
+        <!-- Open Graph for sns sharing -->
+        <meta property="og:title" content="Nolwenn Weber-Marquiset Portfolio">
+        <meta property="og:type" content="website">
+        <meta property="og:image" content="{{ absolute_url(asset('images/projects/portfolio.png')) }}">
+        <meta property="og:url" content="https://www.marquiset.fr">
+        <meta property="og:description" content="Portfolio displaying skills and history of Nolwenn Weber-Marquiset">
+        <meta property="og:site_name" content="Nolwenn Weber-Marquiset Portfolio">
+        <meta property="og:locale" content="en_GB">
+        {% block stylesheets %}
+        {% endblock %}
+
+        {% block javascripts %}
+            {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% endblock %}
+
+        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
+        {% if frankenphp_hot_reload %}
+        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
+        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
+        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
+        {% endif %}
+    </head>
+    <body class="{% block body_class %}{% endblock %}">
+        {% block body %}{% endblock %}
+    </body>
+</html>
