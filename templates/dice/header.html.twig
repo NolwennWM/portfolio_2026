@@ -1,0 +1,89 @@
+<header class="portfolio-header" id="page-control">
+        <!-- button for disable dice launch -->
+        <label class="btn-toggle animation-toggle" for="check-animation">
+            <span class="slider">
+                <svg viewBox="0 0 400 400" width="200" height="200" stroke-width="10" fill="none" stroke="black"  xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" id="anime-level-icon">
+                    <path d="M 200 25 L 365 100 L 200 175 L 35 100 Z M 25 115 L 190 190 V 375 L 25 300 Z M 375 115 L 210 190 V 375 L 375 300 Z" stroke-dasharray="735"/>
+                    <rect x="50" y="50" width="300" height="300" rx="15" ry="15" stroke-dasharray="1400"/>
+                    <circle cx="200" cy="200" r="25"/>
+                    <circle cx="100" cy="100" r="25"/>
+                    <circle cx="300" cy="300" r="25"/>
+                </svg>
+            </span>
+            <input type="checkbox" class="check-toggle" id="check-animation" checked>
+        </label>
+        <!-- Navigation Menu -->
+        <nav class="cube-navigation">
+            <!-- Burger menu for narrow menu -->
+            <label for="input-menu" class="menu-toggle">
+                <input type="checkbox" id="input-menu">
+                <svg viewBox="0 0 400 400" width="200" height="200" stroke-width="20" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke="black" fill="none">
+                    <path class="l1" d="M 50 100 H 350 A 30,30,0,1,0,325,50 L 50 350" stroke-dasharray="825"/>
+                    <path class="l2" d="M 50 200 H 350" stroke-dasharray="300" />
+                    <path class="l3" d="M 50 300 H 350 A 30,30,0,1,1,325,350 L 50 50" stroke-dasharray="825" />
+                </svg>
+            </label>
+            <menu class="menu-cube-navigation">
+                <li class="item-menu-cube-navigation">
+                    <label for="f1" class="label-link">
+                        <input type="radio" name="faces" id="f1" class="input-link" checked>
+                        <span>Accueil</span>
+                        {# <span><?= $menus["menu_home"] ?></span> #}
+                        {# <img src="/assets/images/icons/home.svg" alt="icone de page d'Accueil" class="icon-section"> #}
+                        <img src="{{ asset('images/dice_app/icons/home.svg') }}" alt="icone de page d'Accueil" class="icon-section">
+                    </label>
+                </li>
+                <li class="item-menu-cube-navigation">
+                    <label for="f2" class="label-link">
+                        <input type="radio" name="faces" id="f2" class="input-link">
+                        <span>Projet</span>
+                        {# <span><?= $menus["menu_project"] ?></span> #}
+                        <img src="{{ asset('images/dice_app/icons/projects.svg') }}" alt="icone de page des projets" class="icon-section">
+                    </label>
+                </li>
+                <li class="item-menu-cube-navigation">
+                    <label for="f3" class="label-link">
+                        <input type="radio" name="faces" id="f3" class="input-link">
+                        <span>À propos</span>
+                        {# <span><?= $menus["menu_about"] ?></span> #}
+                        <img src="{{ asset('images/dice_app/icons/about.svg') }}" alt="icone de page à propos" class="icon-section">
+                    </label>
+                </li>
+                <li class="item-menu-cube-navigation">
+                    <label for="f4" class="label-link">
+                        <input type="radio" name="faces" id="f4" class="input-link">
+                        <span>Compétences</span>
+                        {# <span><?= $menus["menu_skills"] ?></span> #}
+                        <img src="{{ asset('images/dice_app/icons/skills.svg') }}" alt="icone de page des Compétences" class="icon-section">
+                    </label>
+                </li>
+                <li class="item-menu-cube-navigation">
+                    <label for="f5" class="label-link">
+                        <input type="radio" name="faces" id="f5" class="input-link">
+                        <span>Contact</span>
+                        {# <span><?= $menus["menu_contact"] ?></span> #}
+                        <img src="{{ asset('images/dice_app/icons/contact.svg') }}" alt="icone de page de Contact" class="icon-section">
+                    </label>
+                </li>
+                <li class="item-menu-cube-navigation">
+                    <label for="f6" class="label-link">
+                        <input type="radio" name="faces" id="f6" class="input-link">
+                        <span>Bonus</span>
+                        {# <span><?= $menus["menu_bonus"] ?></span> #}
+                        <img src="{{ asset('images/dice_app/icons/other.svg') }}" alt="icone de page de ???" class="icon-section">
+                    </label>
+                </li>
+            </menu>
+            <div class="menu-indicator"></div>
+        </nav>
+        <!-- Button for dark mode -->
+        <label class="btn-toggle theme-toggle" for="check-theme">
+            <input type="checkbox" class="check-toggle" id="check-theme">
+            <span class="slider">
+                <svg viewBox="0 0 400 400" width="200" height="200" stroke-width="10" fill="none" stroke="black"  xmlns="http://www.w3.org/2000/svg" stroke-linecap="square" id="dark-theme-icon">
+                    <path d="M 200 25 A 100, 100, 0, 1, 1, 200, 375 A 10, 20, 0, 0, 0, 200, 25 Z" stroke-dasharray="975"/>
+                    <circle cx="200" cy="200" r="175" stroke-dasharray="1090"/>
+                </svg>
+            </span>
+        </label>
+    </header>

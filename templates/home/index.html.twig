@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Portfolio Nolwenn WEBER-MARQUISET{% endblock %}
+
+{% block body_class %}home-page{% endblock %}
+
+{% block body %}
+<h1 class="title">Nolwenn WEBER-MARQUISET</h1>
+<main class="container">
+    <div class="circle">
+        <div class="dice-container circle-container">
+            <a href="{{ path('app_dice', { lang: 'fr' }) }}">
+                    <span class="portfolio">Full CSS</span>
+            </a>
+        </div>
+        <div class="book-container circle-container">
+            <a href="/book">
+                    <span class="portfolio">Angular</span>
+            </a>
+        </div>
+    </div>
+</main>
+{% endblock %}

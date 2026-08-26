@@ -1,0 +1,147 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nolwenn Weber-Marquiset Portfolio{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/dice_app/style.css') }}">
+{% endblock %}
+{% block javascripts %}
+    {# This page has no JavaScript entrypoint. #}
+{% endblock %}
+
+
+{% block body_class %}cube-portfolio{% endblock %}
+
+{% block body %}
+{% include 'dice/header.html.twig' %}
+
+<main class="container">
+        <div class="cube-container">
+            <div class="shadow"></div>
+            <div class="cube">
+                <!-- Home Page -->
+                <div class="face face-1">
+                    <img src="{{ asset('images/dice_app/icons/home.svg') }}" alt="icone de page d'Accueil" class="icon-section">
+                    <section class="face-content home">
+                        <?= $presentation["title"] ?>
+                        <?= $presentation["content"] ?>
+                    </section>
+                </div>
+                <!-- Project Page -->
+                <div class="face face-2">
+                    <img src="{{ asset('images/dice_app/icons/projects.svg') }}" alt="icone de page des projets" class="icon-section">
+                    <section class="face-content projects">
+                        <?= $projects["title"] ?>
+                        <div class="projects-container">
+                            <!-- All projects -->
+                             <?php foreach($project as $pr): ?>
+                                <article class="project">
+                                    <figure class="project-header">
+                                        <img src="{{ asset('images/dice_app/projects/' ~ pr["image"]) }}" alt="Capture d'écran du site outils pour développeur">
+                                        <figcaption>
+                                            <?= $pr["title"] ?>
+                                            <ul class="tech logos list">
+                                                <?php foreach($pr["skills"] as $sk): ?>
+                                                <li class="logo">
+                                                    <img src="{{ asset('images/dice_app/logo/' ~ sk['logo']) }}" alt="{{ sk['name'] }}">
+                                                </li>
+                                                <?php endforeach; ?>
+                                            </ul>
+                                        </figcaption>
+                                    </figure>
+                                    <div class="project-content">
+                                        <?= $pr["content"] ?>
+                                        <ul class="links list">
+                                            <?php if(!empty($pr["link"])): ?>
+                                                <li class="link">
+                                                    <a href="<?= $pr["link"] ?>" target="_blank">
+                                                        <img src="{{ asset('images/dice_app/icons/internet.svg') }}" alt="Icone d'internet">
+                                                    </a>
+                                                </li>
+                                            <?php endif; ?>
+                                            <?php if(!empty($pr["github"])): ?>
+                                                <li class="link">
+                                                    <a href="<?= $pr["github"] ?>" target="_blank">
+                                                        <img src="{{ asset('images/dice_app/logo/Github_Logo.svg') }}" alt="Logo de Github">
+                                                    </a>
+                                                </li>
+                                            <?php endif; ?>
+                                        </ul>
+                                    </div>
+                                </article>
+                            <?php endforeach; ?>
+                        </div>
+                    </section>                    
+                </div>
+                <!-- About Page -->
+                <div class="face face-3">
+                    <img src="{{ asset('images/dice_app/icons/about.svg') }}" alt="icone de page à propos" class="icon-section">
+                    <section class="face-content about">
+                        <?= $whoAmI["title"] ?>
+                        <?= $whoAmI["content"] ?>
+                        <?= $careerPath["title"] ?>
+                        <?= $careerPath["content"] ?>
+                        <?= $otherActivities["title"] ?>
+                        <?= $otherActivities["content"] ?>
+                        <?= $inspirations["title"] ?>
+                        <?= $inspirations["content"] ?>
+                    </section>
+                </div>
+                <!-- Skills Page -->
+                <div class="face face-4">
+                    <img src="{{ asset('images/dice_app/icons/skills.svg') }}" alt="icone de page des Compétences" class="icon-section">
+                    <section class="face-content skills">
+                        <!-- <?= $skills["title"];?> -->
+                        <div class="animation-container">
+                            <!-- géré l'animation, puis l'apparition, disparition du texte avec input:radio -->
+                            <div class="circle">
+                                <?php foreach($skills_logo as $logo): ?>
+                                    <label class="logo" for="<?= $logo["slug"]?>"><img decoding="async" loading="lazy" data-skill="<?= $logo["name"]?>" src="{{ asset('images/dice_app/logo/' ~ $logo["logo"]) }}" alt="logo <?= $logo["name"]?>" draggable="false"></label>
+                                <?php endforeach; ?>
+                            </div>
+                            <div class="detail-container">
+                                <div class="detail-left">
+                                    <div class="detail-right">
+                                        <article class="detail detail-default">
+                                            <input type="radio" name="skill-text" id="skill_default" checked>
+                                            <?= $skills["title"]?>
+                                            <?= $skills["content"] ?>
+                                        </article>
+                                        <?php foreach($skill as $sk): ?>
+                                            <article class="detail detail-<?= $sk["slug"] ?>">
+                                                <input type="radio" name="skill-text" id="<?= $sk["slug"] ?>">
+                                                <?= $sk["title"] ?>
+                                                <?= $sk["content"] ?>
+                                            </article>
+                                        <?php endforeach; ?>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <!-- Contact Page -->
+                <div class="face face-5">
+                    <img src="{{ asset('images/dice_app/icons/contact.svg') }}" alt="icone de page de Contact" class="icon-section">
+                    <section class="face-content contact">
+                        <?= $contactMe["title"] ?>
+                        <?= $contactMe["content"] ?>
+                    </section>
+                </div>
+                <!-- Gift Page -->
+                <div class="face face-6">
+                    <img src="{{ asset('images/dice_app/icons/other.svg') }}" alt="icone de page de Bonus" class="icon-section">
+                    <section class="face-content bonus">
+                        <?= $bonus["title"] ?>
+                        <?= $bonus["content"] ?>
+                    </section>
+                </div>
+                <!-- Side faces for mobile dice -->
+                <div class="face face-7"></div>
+                <div class="face face-8"></div>
+            </div>
+        </div>
+    </main>
+
+{% include 'dice/footer.html.twig' %}
+{% endblock %}
